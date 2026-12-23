@@ -30,6 +30,6 @@ Build a tiny, dependency-light, reusable in-memory B+ tree package that runs in 
 
 ## Runtime baseline
 
-- Node.js 24.x
-- TypeScript 5.x
+- Node.js 24 or later for users, Node.js 26 for development
+- TypeScript 7.x
 - ESM modules
