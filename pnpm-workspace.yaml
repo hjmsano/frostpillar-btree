@@ -1,3 +1,5 @@
-minimumReleaseAge: 10080
-onlyBuiltDependencies:
-  - esbuild
+engineStrict: true
+# 5 days, the same as the Dependabot cooldown.
+minimumReleaseAge: 7200
+allowBuilds:
+  esbuild: true
