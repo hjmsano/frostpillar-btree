@@ -1,8 +1,8 @@
 # Spec: Release-Driven CI/CD and Publish
 
 Status: Active
-Version: 2.8
-Last Updated: 2026-07-03
+Version: 2.9
+Last Updated: 2026-12-23
 
 ## 1. Scope
 
@@ -90,6 +90,7 @@ Required auth/permissions:
 - `ci.yml` MUST trigger on pushes to `main`.
 - `ci.yml` MUST trigger on `pull_request` so external (fork) contributions receive quality checks before merge.
 - `ci.yml` MUST install dependencies with frozen lockfile.
+- `ci.yml` MUST run the tests on Node.js 24 too, the oldest version the package supports.
 - `ci.yml` MUST run `pnpm check` (subsumes typecheck, lint, test, and textlint — no separate `pnpm test` step).
 
 ## 5. References
