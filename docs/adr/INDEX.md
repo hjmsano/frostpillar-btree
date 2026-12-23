@@ -24,6 +24,7 @@
 - [0025: leafInsertAt splice elimination and bulk iteration zero-copy](./0025_leafinsert_and_bulk_iteration_optimizations.md)
 - [0026: Unify public entry exposure via freezeEntry](./0026_unify_entry_exposure_via_freeze_entry.md)
 - [0027: Refresh ancestor cached keys when an emptied leaf is refilled](./0027_refresh_ancestor_keys_on_empty_leaf_refill.md)
+- [0028: Node.js 26 toolchain, SHA pinning and Dependabot](./0028_node_26_toolchain_and_dependabot.md)
 
 ## Superseded
 

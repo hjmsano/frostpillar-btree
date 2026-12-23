@@ -4,8 +4,12 @@ Thank you for considering a contribution! This guide covers setup, workflow, and
 
 ## Prerequisites
 
-- Node.js >= 24
-- pnpm >= 10
+- Node.js 26 (see `.nvmrc`)
+- pnpm 12 (the exact version is pinned in `package.json`)
+
+The published package supports Node.js 24 and later, and CI tests both versions.
+
+Instead of installing these tools, you can open the repository in VS Code or GitHub Codespaces and choose **Reopen in Container**. The Dev Container installs the dependencies for you.
 
 ## Getting Started
 
@@ -41,6 +45,7 @@ All checks must pass before submitting a pull request.
 - **TypeScript strict mode** -- No `any` types.
 - **Named exports only** -- No `default` exports.
 - **Zero runtime dependencies** -- Only `devDependencies` are allowed.
+- **Pinned versions** -- Dependencies use exact versions, and GitHub Actions use full commit SHAs. Dependabot proposes updates, and they merge automatically when all checks pass.
 - **Function length** -- Max 50 lines per function (excluding blank lines and comments).
 - **File length** -- Max 300 lines per file.
 

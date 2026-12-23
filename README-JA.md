@@ -955,8 +955,10 @@ new ConcurrentInMemoryBTree<TKey, TValue>(config: ConcurrentInMemoryBTreeConfig<
 
 ### 前提条件
 
-- Node.js >= 24.0.0
-- pnpm >= 10.0.0
+- Node.js 26（`.nvmrc` を参照）。公開パッケージは Node.js 24 以降をサポートします。
+- pnpm 12。正確なバージョンは `package.json` で固定しています。
+
+Dev Container（`.devcontainer/`）でリポジトリを開くと、両方が用意され、依存関係も自動でインストールされます。
 
 ### セットアップ
 

@@ -134,12 +134,9 @@ void test('rejects init mutation with mismatched configFingerprint before applyi
   const tree = new ConcurrentInMemoryBTree<number, string>({
     compareKeys: (left: number, right: number): number => left - right,
     store: new CustomMutationStore([
-      { type: 'put', key: 1, value: 'one' } as BTreeMutation<number, string>,
-      { type: 'init', configFingerprint: 'wrong-fingerprint' } as BTreeMutation<
-        number,
-        string
-      >,
-      { type: 'put', key: 2, value: 'two' } as BTreeMutation<number, string>,
+      { type: 'put', key: 1, value: 'one' },
+      { type: 'init', configFingerprint: 'wrong-fingerprint' },
+      { type: 'put', key: 2, value: 'two' },
     ]),
   });
 

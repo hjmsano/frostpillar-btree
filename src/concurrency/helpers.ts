@@ -61,11 +61,7 @@ export type MutationResult<
                     : never;
 
 export type AnyMutationResult<TKey, TValue> =
-  | EntryId
-  | EntryId[]
-  | BTreeEntry<TKey, TValue>
-  | number
-  | null;
+  EntryId | EntryId[] | BTreeEntry<TKey, TValue> | number | null;
 
 export const assertNeverMutation = (mutation: never): never => {
   const unknownMutation = mutation as { type?: unknown };
@@ -195,10 +191,7 @@ export const validateMutationBatch = <TKey, TValue>(
         'Malformed mutation: expected an object.',
       );
     }
-    validateSingleMutation(
-      mutation as Record<string, unknown>,
-      expectedConfigFingerprint,
-    );
+    validateSingleMutation(mutation, expectedConfigFingerprint);
   }
 };
 

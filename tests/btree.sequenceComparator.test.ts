@@ -218,7 +218,7 @@ void test('compareNodeKeys: equal sequences on equal keys are treated as equal (
   // Verify all sequences assigned so far are 0..8
   const snap = tree.snapshot();
   for (let i = 0; i < snap.length; i += 1) {
-    assert.equal(snap[i].entryId, i as unknown as number);
+    assert.equal(snap[i].entryId, i);
   }
   // nextSequence should be 9
   assert.equal(state.nextSequence, 9);

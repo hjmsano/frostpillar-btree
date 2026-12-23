@@ -251,7 +251,7 @@ void test('external mutation of forEachRange() result is rejected', (): void => 
 
   const entries: { entryId: number; key: number; value: string }[] = [];
   tree.forEachRange(1, 2, (entry) => {
-    entries.push(entry as { entryId: number; key: number; value: string });
+    entries.push(entry);
   });
 
   assert.equal(entries.length, 2);
@@ -270,12 +270,10 @@ void test('external mutation of forEach() result cannot corrupt tree', (): void 
   const tree = makeTree();
   tree.put(1, 'v1');
   const collected: { entryId: number; key: number; value: string }[] = [];
-  tree.forEach((e) =>
-    collected.push(e as { entryId: number; key: number; value: string }),
-  );
+  tree.forEach((e) => collected.push(e));
   assert.throws(
     () => {
-      collected[0].entryId = 999 as never;
+      collected[0].entryId = 999;
     },
     TypeError,
     'frozen entries must reject mutation',

@@ -105,8 +105,7 @@ export interface LeafEntry<TKey, TValue> {
  */
 export const freezeEntry = <TKey, TValue>(
   entry: LeafEntry<TKey, TValue>,
-): BTreeEntry<TKey, TValue> =>
-  Object.freeze(entry) as unknown as BTreeEntry<TKey, TValue>;
+): BTreeEntry<TKey, TValue> => Object.freeze(entry);
 
 /**
  * Creates a frozen LeafEntry with a canonical property order.
@@ -117,8 +116,7 @@ export const createEntry = <TKey, TValue>(
   key: TKey,
   entryId: EntryId,
   value: TValue,
-): LeafEntry<TKey, TValue> =>
-  Object.freeze({ key, entryId, value }) as unknown as LeafEntry<TKey, TValue>;
+): LeafEntry<TKey, TValue> => Object.freeze({ key, entryId, value });
 
 export interface LeafNode<TKey, TValue> {
   kind: typeof NODE_LEAF;
@@ -140,8 +138,7 @@ export interface BranchNode<TKey, TValue> {
 }
 
 export type BTreeNode<TKey, TValue> =
-  | LeafNode<TKey, TValue>
-  | BranchNode<TKey, TValue>;
+  LeafNode<TKey, TValue> | BranchNode<TKey, TValue>;
 
 export interface BTreeState<TKey, TValue> {
   compareKeys: KeyComparator<TKey>;
